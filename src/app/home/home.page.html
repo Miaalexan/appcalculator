@@ -1,0 +1,36 @@
+<ion-content [fullscreen]="true" class="calculator">
+
+  <ion-grid class="calculator__grid">
+
+    <!-- Pantalla -->
+    <ion-row class="calculator__display-row">
+      <ion-col size="12" class="calculator__display">
+        {{ display }}
+      </ion-col>
+    </ion-row>
+
+    <!-- Botones -->
+    <ion-row class="calculator__buttons">
+
+      @for(btn of buttons; track btn.value) {
+        <ion-col size="3" class="calculator__button-container">
+          <ion-button
+            expand="block"
+            class="calculator__button"
+            [ngClass]="{
+              'calculator__button--operator': ['+', '-', '×', '÷'].includes(btn.value),
+              'calculator__button--equals': btn.value === '=',
+              'calculator__button--clear': btn.value === 'C'
+            }"
+            (click)="onPress(btn)"
+          >
+            {{ btn.label }}
+          </ion-button>
+        </ion-col>
+      }
+
+    </ion-row>
+
+  </ion-grid>
+
+</ion-content>
